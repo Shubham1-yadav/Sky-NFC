@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shubham Yadav | Digital Student Profile</title>
+<meta name="description" content="CSE (AI/ML) First Year • G H Raisoni College of Engineering and Management">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#070707;--bone:#e8e2d6;--blood:#c4001d;--ash:#8a8478;--m-light:#81c4ff;--m-dark:#0166b1;--m-red:#e4002b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:var(--ink);color:var(--bone);font-family:'Rajdhani',system-ui,sans-serif;font-weight:500;overflow-x:hidden;
+ padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+svg.i{width:1.5em;height:1.5em;fill:currentColor;flex:none}
+
+/* background */
+.bg{position:fixed;inset:0;z-index:0;background:#000}
+.bg video,.bg canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bg video{filter:grayscale(1) contrast(1.3) brightness(.45) sepia(.3) hue-rotate(-30deg)}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 20%,rgba(0,0,0,.85) 85%),repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);animation:flick 6s infinite}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.7}94%{opacity:1}96%{opacity:.8}97%{opacity:1}}
+
+/* gate */
+#gate{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;text-align:center;cursor:pointer;transition:opacity .35s}
+#gate.gone{opacity:0;pointer-events:none}
+#gate h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,9vw,4.5rem);letter-spacing:.12em;color:var(--blood);animation:flick 3s infinite;font-weight:400}
+#gate p{color:var(--ash);margin-top:.6rem;letter-spacing:.2em}
+#gate .gcar{width:min(340px,80vw);height:auto;margin:0 auto 1rem;display:block;animation:idle 2.6s ease-in-out infinite}
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+/* layout */
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:2.5rem 1.4rem 6rem;display:flex;flex-direction:column;gap:2.2rem}
+.marquee{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,12vw,4rem);line-height:.9;color:transparent;-webkit-text-stroke:1px rgba(232,226,214,.35);letter-spacing:.04em}
+.marquee b{color:var(--blood);-webkit-text-stroke:0;font-weight:400}
+.avatar{width:132px;height:132px;border-radius:50%;border:2px solid var(--blood);box-shadow:0 0 30px rgba(196,0,29,.55),inset 0 0 20px #000;display:grid;place-items:center;font-family:'Bebas Neue';font-size:3.6rem;background:#0d0d0d;color:var(--bone);background-size:cover;background-position:center}
+.tag{color:var(--ash);letter-spacing:.3em;font-size:.85rem}
+h1{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(3.4rem,17vw,6rem);line-height:.88;letter-spacing:.03em;position:relative}
+h1 span{display:block}
+h1 span:nth-child(2){color:var(--blood)}
+h1.glitch::before,h1.glitch::after{content:attr(data-t);position:absolute;left:0;top:0;white-space:pre;width:100%;overflow:hidden;opacity:0}
+h1.glitch::before{color:var(--m-light);animation:g1 5s infinite}
+h1.glitch::after{color:var(--m-red);animation:g2 5s infinite}
+@keyframes g1{0%,90%,100%{opacity:0}91%{opacity:.8;transform:translate(-4px,1px)}93%{opacity:0}95%{opacity:.7;transform:translate(3px,-2px)}}
+@keyframes g2{0%,90%,100%{opacity:0}92%{opacity:.8;transform:translate(4px,-1px)}94%{opacity:0}96%{opacity:.7;transform:translate(-3px,2px)}}
+.role{font-size:1.15rem;letter-spacing:.22em}
+
+.mstripe{display:flex;height:6px;width:100%;max-width:260px;transform:skewX(-30deg);transform-origin:left;overflow:hidden;animation:sweep 2.4s cubic-bezier(.2,.8,.2,1) both}
+.mstripe i{flex:1}
+.mstripe i:nth-child(1){background:var(--m-light)}.mstripe i:nth-child(2){background:var(--m-dark)}.mstripe i:nth-child(3){background:var(--m-red)}
+@keyframes sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+/* angel eyes quote */
+.eyes{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;padding:1.6rem 0;border-block:1px solid rgba(232,226,214,.12)}
+.eye{width:54px;height:54px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 6px #fff,0 0 22px var(--m-light),0 0 48px var(--m-dark),inset 0 0 10px var(--m-light);animation:halo 3.2s ease-in-out infinite;position:relative}
+.eye::after{content:"";position:absolute;inset:11px;border-radius:50%;background:#000}
+.eye:last-child{animation-delay:.25s}
+@keyframes halo{0%,100%{opacity:.35;filter:blur(.5px)}50%{opacity:1;filter:none}}
+.quote{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,7vw,2.3rem);line-height:1.05;text-align:center;letter-spacing:.05em}
+.quote em{font-style:normal;color:var(--blood)}
+
+/* tachometer strip */
+.tach{display:flex;align-items:flex-end;gap:3px;height:34px}
+.tach i{flex:1;background:var(--ash);opacity:.35;height:30%;transition:height .15s,background .15s,opacity .15s}
+.tach i.hot{background:var(--blood)}
+.tach i.lit{opacity:1}
+
+.info{display:grid;gap:1.1rem}
+.info div{border-left:3px solid var(--blood);padding-left:.9rem}
+.info small{display:block;color:var(--ash);letter-spacing:.25em;font-size:.75rem}
+.info strong{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.6rem;letter-spacing:.05em;line-height:1.05}
+
+/* icon dock */
+.dock{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.dock a{aspect-ratio:1;display:grid;place-items:center;align-content:center;gap:.4rem;color:var(--bone);text-decoration:none;background:rgba(10,10,10,.7);border:1px solid rgba(232,226,214,.14);backdrop-filter:blur(3px);transition:.25s;position:relative;overflow:hidden}
+.dock a svg.i{width:2.1rem;height:2.1rem}
+.dock a b{font-family:'Bebas Neue';font-weight:400;letter-spacing:.1em;font-size:1.05rem}
+.dock a::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--m-light) 33%,var(--m-dark) 33% 66%,var(--m-red) 66%);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.dock a:hover,.dock a:focus-visible,.dock a:active{border-color:var(--blood);box-shadow:0 0 22px rgba(196,0,29,.45);outline:none;color:#fff}
+.dock a:hover::before,.dock a:focus-visible::before,.dock a:active::before{transform:scaleX(1)}
+
+.save{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.7rem;padding:1rem;background:var(--blood);color:#fff;font-family:'Bebas Neue';font-size:1.4rem;letter-spacing:.14em;box-shadow:0 0 30px rgba(196,0,29,.5)}
+.save:focus-visible{outline:2px solid var(--m-light);outline-offset:3px}
+/* visitors */
+.visits{display:flex;align-items:center;justify-content:center;gap:1rem;padding:.9rem 1.1rem;background:rgba(10,10,10,.7);border:1px solid rgba(232,226,214,.14);backdrop-filter:blur(3px);border-left:3px solid var(--blood)}
+.visits small{color:var(--ash);letter-spacing:.3em;font-size:.8rem}
+.visits strong{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2rem;letter-spacing:.08em;line-height:1;color:var(--bone)}
+.visits .dot{width:8px;height:8px;border-radius:50%;background:var(--blood);box-shadow:0 0 10px var(--blood);animation:halo 2s infinite}
+.foot{text-align:center;color:var(--ash);letter-spacing:.3em;font-size:.8rem}
+
+#mus{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:20;width:48px;height:48px;border-radius:50%;border:1px solid var(--blood);background:rgba(0,0,0,.75);color:var(--bone);cursor:pointer;display:flex;gap:3px;align-items:center;justify-content:center}
+#mus i{width:3px;height:14px;background:var(--blood);animation:eq 1s infinite ease-in-out}
+#mus i:nth-child(2){animation-delay:.2s}#mus i:nth-child(3){animation-delay:.4s}
+#mus.off i{animation:none;height:4px}
+@keyframes eq{50%{height:4px}}
+
+/* ===== BMW flash-by ===== */
+#fx{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden;visibility:hidden}
+#fx.go{visibility:visible}
+#flash{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#fff,var(--m-light) 60%,transparent);opacity:0}
+#lane{position:absolute;inset:0}
+.streak{position:absolute;left:0;width:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),var(--m-light),transparent);opacity:0;transform:translateX(-100%);will-change:transform}
+#bmw,.gh{position:absolute;left:0;top:0;width:min(460px,88vw);height:auto;transform:translateX(-130%);will-change:transform}
+#bmw{filter:drop-shadow(0 0 14px var(--m-light))}
+.gh{opacity:0;filter:blur(4px) brightness(1.8)}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-5px,2px)}40%{transform:translate(6px,-3px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}
+@media (prefers-reduced-motion:reduce){.bg::after,#gate h2,#gate .gcar,h1::before,h1::after,.eye,#mus i,.visits .dot{animation:none!important}.shake{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.6L3 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-.9.8c-.9-.4-1.8-1.3-2.2-2.2l.8-.9-1-2L9 8.5z" fill="currentColor"/></symbol>
+ <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="1.2" fill="currentColor"/></symbol>
+ <symbol id="i-in" viewBox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2.5 7v8h2.6v-8H6.5zm1.3-4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM11 10v8h2.6v-4.2c0-1.1.6-1.8 1.5-1.8s1.3.7 1.3 1.8V18H19v-4.8c0-2.3-1.2-3.4-2.9-3.4-1.2 0-2 .6-2.5 1.2V10H11z"/></symbol>
+ <symbol id="i-gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+ <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <!-- NEW BMW M-coupe side profile, facing right -->
+ <symbol id="car" viewBox="0 0 460 110">
+  <defs>
+   <linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a414b"/><stop offset=".5" stop-color="#12151a"/><stop offset="1" stop-color="#050505"/></linearGradient>
+   <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3b5a"/><stop offset="1" stop-color="#050b12"/></linearGradient>
+   <linearGradient id="cl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#81c4ff" stop-opacity=".85"/><stop offset="1" stop-color="#81c4ff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <path d="M338 66L460 40V92Z" fill="url(#cl)"/>
+  <path d="M8 80C8 72 12 68 22 66L58 60C72 57 84 50 100 42C120 32 144 28 172 27H216C238 28 254 37 270 47C282 54 298 58 322 62C340 65 350 68 352 76L353 84C353 88 349 90 344 90H18C12 90 8 86 8 80Z" fill="url(#cb)" stroke="#cfd6dd" stroke-width="1.6"/>
+  <path d="M100 50C116 39 136 34 160 33H198C216 34 230 41 246 50Z" fill="url(#cg)" stroke="#81c4ff" stroke-width=".8"/>
+  <path d="M172 33L174 50" stroke="#050505" stroke-width="3"/>
+  <path d="M24 62C120 56 240 56 330 63" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".9"/>
+  <path d="M106 70H262" stroke="#e4002b" stroke-width="2.2"/><path d="M106 73.5H262" stroke="#0166b1" stroke-width="2.2"/><path d="M106 77H262" stroke="#81c4ff" stroke-width="2.2"/>
+  <circle cx="84" cy="90" r="24" fill="#050505"/><circle cx="282" cy="90" r="24" fill="#050505"/>
+  <g fill="#0b0b0b" stroke="#cfd6dd" stroke-width="1.8"><circle cx="84" cy="90" r="19"/><circle cx="282" cy="90" r="19"/></g>
+  <g stroke="#9aa4ad" stroke-width="1.3" fill="none"><circle cx="84" cy="90" r="12"/><circle cx="282" cy="90" r="12"/>
+   <path d="M84 79V101M73 90H95M76 82L92 98M92 82L76 98"/><path d="M282 79V101M271 90H293M274 82L290 98M290 82L274 98"/></g>
+  <circle cx="84" cy="90" r="3" fill="#81c4ff"/><circle cx="282" cy="90" r="3" fill="#81c4ff"/>
+  <circle cx="334" cy="66" r="11" fill="#81c4ff" opacity=".3"/><circle cx="334" cy="66" r="5.5" fill="none" stroke="#fff" stroke-width="2.2"/>
+  <path d="M316 60L346 64" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <rect x="8" y="64" width="13" height="5" rx="2" fill="#ff1f3d"/><rect x="2" y="62" width="14" height="9" rx="4" fill="#ff1f3d" opacity=".3"/>
+ </symbol>
+</svg>
+
+<div id="gate" role="button" tabindex="0" aria-label="Enter the profile">
+  <div>
+    <svg class="gcar" viewBox="0 0 460 110"><use href="#car"/></svg>
+    <h2>ENTER THE DARK</h2><p>TAP ANYWHERE • SOUND ON</p>
+  </div>
+</div>
+
+<div class="bg" aria-hidden="true">
+  <canvas id="rain"></canvas>
+  <video id="bgv" src="images/background-video.mp4" autoplay muted loop playsinline preload="auto"></video>
+</div>
+
+<audio id="song" src="audio/run.mp3" loop preload="auto"></audio>
+<button id="mus" class="off" aria-label="Toggle music"><i></i><i></i><i></i></button>
+
+<!-- BMW flash-by layer -->
+<div id="fx" aria-hidden="true"><div id="lane"></div><div id="flash"></div>
+  <svg class="gh" viewBox="0 0 460 110"><use href="#car"/></svg>
+  <svg class="gh" viewBox="0 0 460 110"><use href="#car"/></svg>
+  <svg class="gh" viewBox="0 0 460 110"><use href="#car"/></svg>
+  <svg id="bmw" viewBox="0 0 460 110"><use href="#car"/></svg></div>
+
+<main id="page">
+  <div class="marquee">Stay<br>Silent<br><b>Dangerous</b></div>
+  <div class="avatar" id="av" role="img" aria-label="Shubham Yadav">SY</div>
+
+  <header style="display:grid;gap:.9rem">
+    <div class="tag">NFC PROFILE</div>
+    <h1 class="glitch" data-t="SHUBHAM&#10;YADAV"><span>SHUBHAM</span><span>YADAV</span></h1>
+    <div class="mstripe"><i></i><i></i><i></i></div>
+    <div class="role">CSE (AI/ML) STUDENT</div>
+  </header>
+
+  <section class="eyes" aria-label="Quote">
+    <div class="eye"></div>
+    <p class="quote">Silent mind. Dark code.<br><em>Loud results.</em></p>
+    <div class="eye"></div>
+  </section>
+
+  <div class="tach" id="tach" aria-hidden="true"></div>
+
+  <section class="info">
+    <div><small>COLLEGE</small><strong>G H Raisoni College of Engineering and Management</strong></div>
+    <div><small>BRANCH</small><strong>CSE (AI/ML)</strong></div>
+    <div><small>YEAR</small><strong>First Year</strong></div>
+  </section>
+
+  <nav class="dock" aria-label="Quick contact">
+    <a href="tel:+918263931857" aria-label="Call"><svg class="i"><use href="#i-phone"/></svg><b>Call</b></a>
+    <a href="https://wa.me/918263931857" aria-label="WhatsApp"><svg class="i"><use href="#i-wa"/></svg><b>WhatsApp</b></a>
+    <a href="mailto:kumarshubham95481@gmail.com" aria-label="Email"><svg class="i"><use href="#i-mail"/></svg><b>Email</b></a>
+    <a href="https://www.instagram.com/shubh4m_yadav?dlrf=bjFkYjNzcnZoODl0" aria-label="Instagram"><svg class="i"><use href="#i-ig"/></svg><b>Insta</b></a>
+    <a href="https://www.linkedin.com/in/shubham-yadav-28341242b" aria-label="LinkedIn"><svg class="i"><use href="#i-in"/></svg><b>LinkedIn</b></a>
+    <a href="https://github.com/Shubham1-yadav" aria-label="GitHub"><svg class="i"><use href="#i-gh"/></svg><b>GitHub</b></a>
+  </nav>
+
+  <button class="save" id="vcf"><svg class="i"><use href="#i-dl"/></svg>SAVE CONTACT</button>
+
+  <div class="marquee" style="text-align:right">Student<br>Developer<br><b>Nightowl</b></div>
+  <div class="visits" aria-live="polite"><span class="dot"></span><small>VISITORS</small><strong id="vc">--</strong></div>
+  <div class="foot">TAP • CONNECT • CREATE</div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+// ----- rain -----
+(function(){
+  const c=$('#rain'),x=c.getContext('2d');let w,h,d=[],t=0;
+  function size(){w=c.width=innerWidth;h=c.height=innerHeight;d=Array.from({length:Math.min(220,w/4)},()=>({x:Math.random()*w,y:Math.random()*h,l:10+Math.random()*22,s:8+Math.random()*10}))}
+  size();addEventListener('resize',size);
+  (function f(){
+    x.fillStyle='#050000';x.fillRect(0,0,w,h);
+    const g=x.createRadialGradient(w/2,h*.45,10,w/2,h*.45,h*.7);g.addColorStop(0,'rgba(120,0,15,'+(.22+.08*Math.sin(t/30))+')');g.addColorStop(1,'transparent');
+    x.fillStyle=g;x.fillRect(0,0,w,h);
+    x.strokeStyle='rgba(200,190,180,.28)';x.lineWidth=1;x.beginPath();
+    d.forEach(p=>{x.moveTo(p.x,p.y);x.lineTo(p.x-2,p.y+p.l);p.y+=p.s;if(p.y>h){p.y=-20;p.x=Math.random()*w}});
+    x.stroke();t++;requestAnimationFrame(f)})();
+})();
+const v=$('#bgv');v.addEventListener('error',()=>v.style.display='none');
+
+// ----- tachometer -----
+const tach=$('#tach');for(let i=0;i<28;i++){const b=document.createElement('i');if(i>21)b.className='hot';tach.appendChild(b)}
+const bars=[...tach.children];
+function rev(p){bars.forEach((b,i)=>{const on=i/bars.length<p;b.classList.toggle('lit',on);b.style.height=(on?30+70*(i/bars.length):22)+'%'})}
+let idle=0;setInterval(()=>{idle+=.35;rev(.18+.12*Math.sin(idle))},120);
+
+// ----- shared refs (declared before use) -----
+const fx=$('#fx'),bmw=$('#bmw'),flash=$('#flash'),lane=$('#lane'),page=$('#page'),ghosts=[...document.querySelectorAll('.gh')];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const DUR=620;   // car pass time (ms)
+
+// ----- music -----
+const song=$('#song'),mus=$('#mus'),gate=$('#gate');song.volume=.8;
+let ac=null,on=false,drn=false;
+function ctx(){if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume();return ac}
+function drone(){
+  try{
+    if(drn){ac.resume();return}
+    const a=ctx();drn=true;const g=a.createGain();g.gain.value=.09;
+    const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=380;
+    const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=.12;lg.gain.value=160;lfo.connect(lg);lg.connect(f.frequency);lfo.start();
+    [55,55.4,82.4,110.3].forEach(fr=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.value=fr;o.connect(f);o.start()});
+    f.connect(g);g.connect(a.destination);
+  }catch(e){}
+}
+function play(){on=true;mus.classList.remove('off');const p=song.play();if(p&&p.catch)p.catch(()=>drone())}
+function stop(){on=false;song.pause();if(ac)ac.suspend();mus.classList.add('off')}
+song.addEventListener('error',()=>{if(on)drone()});
+let entered=false;
+function enter(){
+  if(entered)return;entered=true;
+  zoom($('.gcar'));                         // the car above the text itself launches
+  play();if(v.play){const p=v.play();if(p&&p.catch)p.catch(()=>{})}
+  setTimeout(()=>gate.classList.add('gone'),still?0:480);   // gate opens as the car leaves
+}
+gate.addEventListener('click',enter);
+gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter()}});
+mus.addEventListener('click',()=>{on?stop():play()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&on){song.paused&&song.error?drone():song.play().catch(()=>{})}});
+
+// ----- BMW flash-by -----
+function whoosh(){
+  try{const a=ctx(),o=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;
+    o.type='sawtooth';o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(520,t+.28);o.frequency.exponentialRampToValueAtTime(70,t+.55);
+    f.type='bandpass';f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(2200,t+.3);f.Q.value=2;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.12);g.gain.exponentialRampToValueAtTime(.0001,t+.6);
+    o.connect(f);f.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.65)}catch(e){}
+}
+let busy=false;
+function zoom(src){
+  if(busy)return;
+  if(still){if(src)src.style.visibility='hidden';return}
+  busy=true;fx.classList.add('go');
+  const W=innerWidth,H=innerHeight;
+  const r=src?src.getBoundingClientRect():null;
+  const all=[bmw,...ghosts];
+  all.forEach(el=>{el.getAnimations().forEach(a=>a.cancel());el.style.width=r?r.width+'px':''});
+  const bw=r?r.width:(bmw.getBoundingClientRect().width||340),ch=bw*110/460;
+  const top=r?r.top:H*(.3+Math.random()*.35);
+  const from=r?r.left:-bw*1.15,to=W+80;
+  const dur=r?520:DUR;
+  const run=(el,delay,op)=>{
+    el.style.top=top+'px';
+    el.animate([{transform:'translateX('+from+'px) skewX(0deg)',opacity:r?0:op,offset:0},
+                {transform:'translateX('+(from+(to-from)*.25)+'px) skewX(-8deg)',opacity:op,offset:.25},
+                {transform:'translateX('+to+'px) skewX(-8deg)',opacity:op,offset:1}],
+      {duration:dur,delay,easing:'cubic-bezier(.55,0,.85,.45)',fill:'both'});
+  };
+  ghosts.forEach((g,i)=>run(g,(i+1)*26,[.35,.22,.12][i]));
+  run(bmw,0,1);
+  if(src)src.style.visibility='hidden';     // same car leaves; no second car appears
+  lane.innerHTML='';
+  for(let i=0;i<12;i++){
+    const s=document.createElement('div');s.className='streak';
+    s.style.top=(top+Math.random()*ch)+'px';s.style.height=(1+Math.random()*2)+'px';lane.appendChild(s);
+    s.animate([{transform:'translateX(-100%)',opacity:0},{opacity:.9,offset:.4},{transform:'translateX(100%)',opacity:0}],
+      {duration:dur*.6+Math.random()*120,delay:dur*.15+i*12,easing:'linear',fill:'forwards'});
+  }
+  flash.animate([{opacity:0},{opacity:.5,offset:.5},{opacity:0}],{duration:240,delay:dur*.3});
+  setTimeout(()=>{page.classList.remove('shake');void page.offsetWidth;page.classList.add('shake')},dur*.3);
+  rev(1);setTimeout(()=>rev(.2),dur);
+  whoosh();
+  setTimeout(()=>{fx.classList.remove('go');busy=false},dur+160);
+}
+// every link & button triggers the car
+document.querySelectorAll('.dock a,.links a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();zoom();
+    const href=a.href;setTimeout(()=>{location.href=href},still?0:DUR);
+  });
+});
+
+
+// ----- visitor counter -----
+// Shown number = real unique visitors (each browser counted once)
+//              + 1 automatic add every day (IST) since LAUNCH.
+(function(){
+  const NS='shubham-yadav-nfc-profile',KEY='visitors',PATH=NS+'/'+KEY,el=$('#vc');
+  const API='https://abacus.jasoncameron.dev/';
+  const LAUNCH='2026-11-05';
+  const dayIdx=t=>Math.floor((t+19800000)/86400000);          // IST day number
+  const daily=Math.max(0,dayIdx(Date.now())-dayIdx(Date.parse(LAUNCH+'T00:00:00+05:30')));
+  const show=n=>{el.textContent=(n+daily).toLocaleString('en-IN')};
+  const store={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  const cached=parseInt(store.g('sy_real'),10);
+  if(!isNaN(cached))show(cached);                              // instant: last known count
+  function call(path){
+    const c=new AbortController(),to=setTimeout(()=>c.abort(),7000);
+    return fetch(API+path,{signal:c.signal,cache:'no-store'}).then(r=>{clearTimeout(to);if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}return r.json()});
+  }
+  const counted=store.g('sy_counted')==='1';
+  (counted?call('get/'+PATH).catch(e=>e.status===404?call('hit/'+PATH):Promise.reject(e)):call('hit/'+PATH))
+    .catch(()=>new Promise(r=>setTimeout(r,1500)).then(()=>call(counted?'get/'+PATH:'hit/'+PATH)))   // one retry
+    .then(d=>{
+      if(d&&typeof d.value==='number'){
+        show(d.value);store.s('sy_real',d.value);store.s('sy_counted','1');
+      }else throw 0;
+    })
+    .catch(()=>{if(isNaN(cached))show(1)});                    // service down: never leave it blank
+})();
+
+// ----- ID card + vCard download -----
+const P={name:'Shubham Yadav',role:'CSE (AI/ML) Student',year:'First Year',college:'G H Raisoni College of Engineering and Management',
+  phone:'+91 82639 31857',tel:'+918263931857',mail:'kumarshubham95481@gmail.com',insta:'@shubh4m_yadav',gh:'Shubham1-yadav',
+  li:'https://www.linkedin.com/in/shubham-yadav-28341242b'};
+
+function wrap(c,text,x,y,maxW,lh){const words=text.split(' ');let line='';for(const w of words){const t=line+w+' ';if(c.measureText(t).width>maxW&&line){c.fillText(line.trim(),x,y);line=w+' ';y+=lh}else line=t}c.fillText(line.trim(),x,y);return y}
+
+async function drawCard(){
+  try{await document.fonts.load('80px "Bebas Neue"');await document.fonts.load('500 30px "Rajdhani"')}catch(e){}
+  const W=1012,H=638,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const BE='"Bebas Neue",Impact,sans-serif',RA='"Rajdhani",system-ui,sans-serif';
+  const ls=v=>{if('letterSpacing' in x)x.letterSpacing=v};
+  x.fillStyle='#070707';x.fillRect(0,0,W,H);
+  let g=x.createRadialGradient(W*.8,H*.2,10,W*.8,H*.2,H);g.addColorStop(0,'rgba(196,0,29,.45)');g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(232,226,214,.08)';x.lineWidth=1.5;x.beginPath();for(let i=0;i<70;i++){const px=Math.random()*W,py=Math.random()*H;x.moveTo(px,py);x.lineTo(px-6,py+40)}x.stroke();
+  x.fillStyle='#c4001d';x.beginPath();x.moveTo(0,0);x.lineTo(W*.62,0);x.lineTo(W*.56,26);x.lineTo(0,26);x.fill();
+  [['#81c4ff',0],['#0166b1',1],['#e4002b',2]].forEach(([col,i])=>{x.fillStyle=col;x.beginPath();x.moveTo(60+i*70+18,562);x.lineTo(60+i*70+88,562);x.lineTo(60+i*70+70,584);x.lineTo(60+i*70,584);x.fill()});
+  x.fillStyle='#fff';x.font='34px '+BE;x.textBaseline='alphabetic';ls('6px');
+  x.fillText('STAY SILENT • DANGEROUS',60,76);
+  ls('0px');
+  x.fillStyle='#8a8478';x.font='500 20px '+RA;ls('5px');x.fillText('STUDENT ID  •  NFC PROFILE',60,106);ls('0px');
+  x.save();x.beginPath();x.arc(170,260,84,0,7);x.fillStyle='#0d0d0d';x.fill();x.lineWidth=5;x.strokeStyle='#c4001d';x.shadowColor='#c4001d';x.shadowBlur=30;x.stroke();x.restore();
+  x.fillStyle='#e8e2d6';x.font='96px '+BE;x.textAlign='center';x.fillText('SY',170,292);x.textAlign='left';
+  [[110,420],[230,420]].forEach(([ex,ey])=>{x.save();x.shadowColor='#81c4ff';x.shadowBlur=28;x.strokeStyle='#fff';x.lineWidth=7;x.beginPath();x.arc(ex,ey,28,0,7);x.stroke();x.restore()});
+  x.fillStyle='#e8e2d6';x.font='112px '+BE;x.fillText('SHUBHAM',340,230);
+  x.fillStyle='#c4001d';x.fillText('YADAV',340,328);
+  x.fillStyle='#e8e2d6';x.font='700 28px '+RA;ls('5px');x.fillText(P.role.toUpperCase()+' • '+P.year.toUpperCase(),340,376);ls('0px');
+  x.fillStyle='#8a8478';x.font='500 20px '+RA;x.fillText('COLLEGE',340,420);
+  x.fillStyle='#e8e2d6';x.font='38px '+BE;wrap(x,P.college,340,456,620,40);
+  x.fillStyle='#c4001d';x.fillRect(340,520,4,70);
+  x.fillStyle='#e8e2d6';x.font='700 26px '+RA;
+  x.fillText(P.phone,360,545);x.fillText(P.mail,360,578);
+  x.fillStyle='#8a8478';x.font='500 22px '+RA;x.textAlign='right';x.fillText(P.insta+'  •  github/'+P.gh,W-50,610);x.textAlign='left';
+  x.strokeStyle='#81c4ff';x.lineWidth=4;x.lineCap='round';[18,32,46].forEach((r,i)=>{x.globalAlpha=1-i*.25;x.beginPath();x.arc(930,60,r,-.9,.9);x.stroke()});x.globalAlpha=1;
+  x.strokeStyle='rgba(232,226,214,.25)';x.lineWidth=3;x.strokeRect(6,6,W-12,H-12);
+  return new Promise(r=>c.toBlob(r,'image/png'));
+}
+function vcard(){
+  return ['BEGIN:VCARD','VERSION:3.0','FN:'+P.name,'N:Yadav;Shubham;;;','ORG:'+P.college,'TITLE:CSE (AI/ML) First Year',
+   'TEL;TYPE=CELL:'+P.tel,'EMAIL;TYPE=INTERNET:'+P.mail,'URL:'+P.li,'URL:https://github.com/'+P.gh,
+   'URL:https://www.instagram.com/shubh4m_yadav','NOTE:Silent mind. Dark code. Loud results.','END:VCARD'].join('\r\n');
+}
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$('#vcf').addEventListener('click',async()=>{
+  zoom();
+  const png=await drawCard();
+  setTimeout(()=>{
+    save(png,'Shubham-Yadav-ID-Card.png');
+    setTimeout(()=>{save(new Blob([vcard()],{type:'text/vcard'}),'Shubham-Yadav.vcf')},500);
+  },still?0:Math.round(DUR*.7));
+});
+</script>
+</body>
+</html>
